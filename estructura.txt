@@ -1,0 +1,52 @@
+Proyecto_Taller/
+│── main.py
+│── requirements.txt
+│── README.md
+│
+├── config/
+│   └── settings.py
+│
+├── database/
+│   ├── taller_mecanico.db     ✅
+│   ├── conexion.py
+│   └── init_db.py
+│
+├── managers/
+│   ├── clientes_manager.py
+│   ├── vehiculos_manager.py
+│   ├── empleados_manager.py
+│   ├── servicios_manager.py
+│   ├── repuestos_manager.py
+│   └── cotizaciones_manager.py
+│
+├── tui/
+│   └── menu.py
+│
+├── gui/
+│   ├── clientes_view.py
+│   ├── vehiculos_view.py
+│   ├── servicios_view.py
+│   ├── repuestos_view.py
+│   ├── cotizaciones_view.py
+│   └── reportes_view.py
+│
+├── reports/
+│   ├── pdf_generator.py
+│   ├── excel_generator.py
+│   └── graficos.py
+│
+├── utils/
+│   ├── helpers.py
+│   └── export.py
+│
+├── docs/
+│   ├── analisis_requisitos.md
+│   ├── modelo_entidad_relacion.png
+│   ├── modelo_logico.sql
+│   └── manual_usuario.pdf
+│
+└── tests/
+    ├── test_clientes.py
+    ├── test_vehiculos.py
+    ├── test_servicios.py
+    └── test_reportes.py
