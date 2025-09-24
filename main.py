@@ -1,5 +1,3 @@
-# main.py
-"""
 from database.init_db import init_db
 from tui.menu import menu_principal
 
@@ -10,9 +8,9 @@ def main():
     menu_principal()
 
 if __name__ == "__main__":
-    main()"""
+    main()
+"""
 
-# main.py
 
 import tkinter as tk
 from database.init_db import init_db
@@ -94,3 +92,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+"""

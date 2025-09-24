@@ -287,17 +287,17 @@ def menu_cotizaciones():
                 print(dict(c))
 
         elif opcion == "3":
-            cotizacion_id = int(input("ID de la cotización a actualizar: "))
+            cotizacion_id = int(input("ID de la cotizacion a actualizar: "))
             cliente_id = int(input("Nuevo ID del cliente: "))
             fecha = input("Nueva fecha (YYYY-MM-DD): ")
             total = float(input("Nuevo total: "))
             cotizaciones_manager.actualizar_cotizacion(cotizacion_id, fecha, cliente_id, total)
-            print("Cotización actualizada exitosamente.")
+            print("Cotizacion actualizada exitosamente.")
 
         elif opcion == "4":
-            cotizacion_id = int(input("ID de la cotización a eliminar: "))
+            cotizacion_id = int(input("ID de la cotizacion a eliminar: "))
             cotizaciones_manager.eliminar_cotizacion(cotizacion_id)
-            print("Cotización eliminada exitosamente.")
+            print("Cotizacion eliminada exitosamente.")
 
         elif opcion == "0":
             break
@@ -305,17 +305,16 @@ def menu_cotizaciones():
 # Menú principal
 def menu_principal():
     while True:
-        print("\n=== MENÚ PRINCIPAL ===")
+        print("\n=== MENU PRINCIPAL ===")
         print("1. Clientes")
-        print("2. Vehículos")
+        print("2. Vehiculos")
         print("3. Empleados")
         print("4. Servicios")
         print("5. Repuestos")
         print("6. Cotizaciones")
         print("0. Salir")
 
-        opcion = input("Seleccione una opción: ")
-
+        opcion = input("Seleccione una opcion: ")
         if opcion == "1":
             menu_clientes()
         elif opcion == "2":
