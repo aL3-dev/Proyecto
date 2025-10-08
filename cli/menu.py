@@ -3,12 +3,12 @@
 from managers import clientes_manager
 def menu_clientes():
     while True:
-        print("\n--- MENÚ CLIENTES ---")
+        print("\n--- MENU CLIENTES ---")
         print("1. Agregar cliente")
         print("2. Listar clientes")
         print("3. Actualizar cliente")
         print("4. Eliminar cliente")
-        print("0. Volver al menú principal")
+        print("0. Volver al menu principal")
 
         opcion = input("Seleccione una opción: ")
 
@@ -42,20 +42,20 @@ def menu_clientes():
             break
 
         else:
-            print("Opción inválida. Intente de nuevo.")
+            print("Opcion invalida. Intente de nuevo.")
             
 # Menú vehículos
 from managers import vehiculos_manager
 def menu_vehiculos():
     while True:
-        print("\n--- MENÚ VEHÍCULOS ---")
-        print("1. Agregar vehículo")
-        print("2. Listar vehículos")
-        print("3. Actualizar vehículo")
-        print("4. Eliminar vehículo")
-        print("0. Volver al menú principal")
+        print("\n--- MENU VEHICULOS ---")
+        print("1. Agregar vehiculo")
+        print("2. Listar vehiculos")
+        print("3. Actualizar vehiculo")
+        print("4. Eliminar vehiculo")
+        print("0. Volver al menu principal")
 
-        opcion = input("Seleccione una opción: ")
+        opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
             # Mostrar clientes existentes
@@ -73,16 +73,16 @@ def menu_vehiculos():
             modelo = input("Modelo: ")
             anio = int(input("Año: "))
             vehiculos_manager.agregar_vehiculo(placa, marca, modelo, anio, cliente_id)
-            print("Vehículo agregado exitosamente.")
+            print("Vehiculo agregado exitosamente.")
 
         elif opcion == "2":
             vehiculos = vehiculos_manager.listar_vehiculos()
-            print("\nVehículos registrados:")
+            print("\nVehiculos registrados:")
             for v in vehiculos:
                 print(dict(v))
 
         elif opcion == "3":
-            vehiculo_id = int(input("ID del vehículo a actualizar: "))
+            vehiculo_id = int(input("ID del vehiculo a actualizar: "))
             placa = input("Nueva placa: ")
             marca = input("Nueva marca: ")
             modelo = input("Nuevo modelo: ")
@@ -93,36 +93,36 @@ def menu_vehiculos():
                 print(f"ID: {c['id']}, Nombre: {c['nombre']}")
             cliente_id = int(input("Nuevo ID del cliente propietario: "))
             vehiculos_manager.actualizar_vehiculo(vehiculo_id, placa, marca, modelo, anio, cliente_id)
-            print("Vehículo actualizado exitosamente.")
+            print("Vehiculo actualizado exitosamente.")
 
         elif opcion == "4":
-            vehiculo_id = int(input("ID del vehículo a eliminar: "))
+            vehiculo_id = int(input("ID del vehiculo a eliminar: "))
             vehiculos_manager.eliminar_vehiculo(vehiculo_id)
-            print("Vehículo eliminado exitosamente.")
+            print("Vehiculo eliminado exitosamente.")
 
         elif opcion == "0":
             break
 
         else:
-            print("Opción inválida. Intente de nuevo.")
+            print("Opción invalida. Intente de nuevo.")
             
 # Menú empleados
 from managers import empleados_manager
 def menu_empleados():
     while True:
-        print("\n--- MENÚ EMPLEADOS ---")
+        print("\n--- MENU EMPLEADOS ---")
         print("1. Agregar empleado")
         print("2. Listar empleados")
         print("3. Actualizar empleado")
         print("4. Eliminar empleado")
-        print("0. Volver al menú principal")
+        print("0. Volver al menu principal")
 
-        opcion = input("Seleccione una opción: ")
+        opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
             nombre = input("Nombre: ")
             especialidad = input("Especialidad: ")
-            telefono = input("Teléfono: ")
+            telefono = input("Telefono: ")
             empleados_manager.agregar_empleado(nombre, especialidad, telefono)
             print("Empleado agregado exitosamente.")
 
@@ -135,7 +135,7 @@ def menu_empleados():
             empleado_id = int(input("ID del empleado a actualizar: "))
             nombre = input("Nuevo nombre: ")
             especialidad = input("Nueva especialidad: ")
-            telefono = input("Nuevo teléfono: ")
+            telefono = input("Nuevo telefono: ")
             empleados_manager.actualizar_empleado(empleado_id, nombre, especialidad, telefono)
             print("Empleado actualizado exitosamente.")
 
@@ -151,21 +151,21 @@ def menu_empleados():
 from managers import servicios_manager
 def menu_servicios():
     while True:
-        print("\n--- MENÚ SERVICIOS ---")
+        print("\n--- MENU SERVICIOS ---")
         print("1. Agregar servicio")
         print("2. Listar servicios")
         print("3. Actualizar servicio")
         print("4. Eliminar servicio")
-        print("0. Volver al menú principal")
+        print("0. Volver al menu principal")
 
-        opcion = input("Seleccione una opción: ")
+        opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
             vehiculos = vehiculos_manager.listar_vehiculos()
             if not vehiculos:
-                print("No hay vehículos. Primero agregue un vehículo.")
+                print("No hay vehiculos. Primero agregue un vehiculo.")
                 continue
-            print("Vehículos disponibles:")
+            print("Vehiculos disponibles:")
             for v in vehiculos:
                 print(f"ID: {v['id']}, Placa: {v['placa']}")
             vehiculo_id = int(input("Seleccione ID del vehículo: "))
@@ -179,7 +179,7 @@ def menu_servicios():
                 print(f"ID: {e['id']}, Nombre: {e['nombre']}")
             empleado_id = int(input("Seleccione ID del empleado: "))
 
-            descripcion = input("Descripción: ")
+            descripcion = input("Descripcion: ")
             costo = float(input("Costo: "))
             fecha = input("Fecha (YYYY-MM-DD): ")
             servicios_manager.agregar_servicio(descripcion, costo, fecha, vehiculo_id, empleado_id)
@@ -196,7 +196,7 @@ def menu_servicios():
             costo = float(input("Nuevo costo: "))
             fecha = input("Nueva fecha (YYYY-MM-DD): ")
             # Seleccionar vehículo y empleado de nuevo
-            vehiculo_id = int(input("ID del vehículo: "))
+            vehiculo_id = int(input("ID del vehiculo: "))
             empleado_id = int(input("ID del empleado: "))
             servicios_manager.actualizar_servicio(servicio_id, descripcion, costo, fecha, vehiculo_id, empleado_id)
             print("Servicio actualizado exitosamente.")
@@ -209,21 +209,21 @@ def menu_servicios():
         elif opcion == "0":
             break
 
-# Menú repuestos
+# Menu repuestos
 from managers import repuestos_manager
 def menu_repuestos():
     while True:
-        print("\n--- MENÚ REPUESTOS ---")
+        print("\n--- MENU REPUESTOS ---")
         print("1. Agregar repuesto")
         print("2. Listar repuestos")
         print("3. Actualizar repuesto")
         print("4. Eliminar repuesto")
-        print("0. Volver al menú principal")
+        print("0. Volver al menu principal")
 
         opcion = input("Seleccione una opción: ")
 
         if opcion == "1":
-            codigo = input("Código: ")
+            codigo = input("Codigo: ")
             nombre = input("Nombre: ")
             precio = float(input("Precio: "))
             cantidad = int(input("Cantidad: "))
@@ -258,14 +258,14 @@ def menu_repuestos():
 from managers import cotizaciones_manager
 def menu_cotizaciones():
     while True:
-        print("\n--- MENÚ COTIZACIONES ---")
-        print("1. Agregar cotización")
+        print("\n--- MENU COTIZACIONES ---")
+        print("1. Agregar cotizacion")
         print("2. Listar cotizaciones")
-        print("3. Actualizar cotización")
-        print("4. Eliminar cotización")
+        print("3. Actualizar cotizacion")
+        print("4. Eliminar cotizacion")
         print("0. Volver al menú principal")
 
-        opcion = input("Seleccione una opción: ")
+        opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
             clientes = clientes_manager.listar_clientes()
@@ -330,4 +330,4 @@ def menu_principal():
         elif opcion == "0":
             break
         else:
-            print("Opción inválida. Intente de nuevo.")
+            print("Opción invalida. Intente de nuevo.")

@@ -1,10 +1,10 @@
 from database.init_db import init_db
-from tui.menu import menu_principal
+from cli.menu import menu_principal
 
 def main():
     # Inicializar base de datos
     init_db()
-    # Ejecutar menú principal
+    # Ejecutar menu principal
     menu_principal()
 
 if __name__ == "__main__":
