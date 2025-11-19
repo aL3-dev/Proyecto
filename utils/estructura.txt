@@ -7,7 +7,7 @@ Proyecto_Taller/
 │   └── settings.py
 │
 ├── database/
-│   ├── taller_mecanico.db     ✅
+│   ├── taller_mecanico.db    
 │   ├── conexion.py
 │   └── init_db.py
 │

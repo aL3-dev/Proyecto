@@ -1,0 +1,66 @@
+2025-11-18 00:35:08,304 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_cliente aplicada exitosamente
+2025-11-18 00:35:08,309 - Errores - ERROR - Usuario: Sistema | Contexto: Migración add_fecha_registro_vehiculo | Error: Cannot add a column with non-constant default | Tipo: OperationalError
+2025-11-18 00:35:08,311 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_empleado aplicada exitosamente
+2025-11-18 00:35:37,603 - Errores - ERROR - Usuario: Sistema | Contexto: Migración add_fecha_registro_vehiculo | Error: Cannot add a column with non-constant default | Tipo: OperationalError
+2025-11-18 00:36:00,360 - Accesos - INFO - Usuario: admin | Resultado: EXITOSO | Detalles: Inicio de sesión
+2025-11-18 00:43:00,947 - Accesos - INFO - Usuario: admin | Resultado: CERRADO | Detalles: Cierre de sesión
+2025-11-18 01:06:28,721 - Errores - ERROR - Usuario: () - {} | Contexto: lanzar_exception | Error: Error general | Tipo: Exception
+2025-11-18 01:06:28,726 - Errores - ERROR - Usuario: () | Contexto: lanzar_value_error | Error: Error de validación | Tipo: ValueError
+2025-11-18 01:06:28,875 - Operaciones - INFO - Usuario: Sistema | Operación: Backup de BD | Detalles: Backup creado: C:\Users\aleja\Desktop\Proyecto_Actualizacion\Proyecto\test\..\backups\taller_backup_20251118_010628.db
+2025-11-18 01:06:28,931 - Operaciones - INFO - Usuario: Sistema | Operación: Backup de BD | Detalles: Backup creado: C:\Users\aleja\Desktop\Proyecto_Actualizacion\Proyecto\test\..\backups\taller_backup_20251118_010628.db
+2025-11-18 01:06:28,981 - Errores - ERROR - Usuario: () | Contexto: funcion_con_error | Error: Error de prueba | Tipo: ValueError
+2025-11-18 01:06:29,025 - Accesos - INFO - Usuario: test_user | Resultado: EXITOSO | Detalles: Inicio de sesión
+2025-11-18 01:06:29,077 - Errores - ERROR - Usuario: Usuario de prueba | Contexto: Contexto de prueba | Error: Prueba de error | Tipo: ValueError
+2025-11-18 01:06:29,122 - Operaciones - INFO - Usuario: test_user | Operación: Agregar Cliente | Detalles: Cliente Juan Pérez
+2025-11-18 01:06:55,396 - Errores - ERROR - Usuario: () - {} | Contexto: lanzar_exception | Error: Error general | Tipo: Exception
+2025-11-18 01:06:55,399 - Errores - ERROR - Usuario: () | Contexto: lanzar_value_error | Error: Error de validación | Tipo: ValueError
+2025-11-18 01:06:55,578 - Operaciones - INFO - Usuario: Sistema | Operación: Backup de BD | Detalles: Backup creado: C:\Users\aleja\Desktop\Proyecto_Actualizacion\Proyecto\test\..\backups\taller_backup_20251118_010655.db
+2025-11-18 01:06:55,633 - Errores - ERROR - Usuario: () | Contexto: funcion_con_error | Error: Error de prueba | Tipo: ValueError
+2025-11-18 01:06:55,682 - Accesos - INFO - Usuario: test_user | Resultado: EXITOSO | Detalles: Inicio de sesión
+2025-11-18 01:06:55,730 - Errores - ERROR - Usuario: Usuario de prueba | Contexto: Contexto de prueba | Error: Prueba de error | Tipo: ValueError
+2025-11-18 01:06:55,778 - Operaciones - INFO - Usuario: test_user | Operación: Agregar Cliente | Detalles: Cliente Juan Pérez
+2025-11-18 01:07:09,928 - Errores - ERROR - Usuario: () - {} | Contexto: lanzar_exception | Error: Error general | Tipo: Exception
+2025-11-18 01:07:09,932 - Errores - ERROR - Usuario: () | Contexto: lanzar_value_error | Error: Error de validación | Tipo: ValueError
+2025-11-18 01:07:10,061 - Operaciones - INFO - Usuario: Sistema | Operación: Backup de BD | Detalles: Backup creado: C:\Users\aleja\Desktop\Proyecto_Actualizacion\Proyecto\test\..\backups\taller_backup_20251118_010710.db
+2025-11-18 01:07:10,120 - Operaciones - INFO - Usuario: Sistema | Operación: Backup de BD | Detalles: Backup creado: C:\Users\aleja\Desktop\Proyecto_Actualizacion\Proyecto\test\..\backups\taller_backup_20251118_010710.db
+2025-11-18 01:07:10,173 - Errores - ERROR - Usuario: () | Contexto: funcion_con_error | Error: Error de prueba | Tipo: ValueError
+2025-11-18 01:07:10,227 - Accesos - INFO - Usuario: test_user | Resultado: EXITOSO | Detalles: Inicio de sesión
+2025-11-18 01:07:10,277 - Errores - ERROR - Usuario: Usuario de prueba | Contexto: Contexto de prueba | Error: Prueba de error | Tipo: ValueError
+2025-11-18 01:07:10,325 - Operaciones - INFO - Usuario: test_user | Operación: Agregar Cliente | Detalles: Cliente Juan Pérez
+2025-11-18 01:07:34,692 - Errores - ERROR - Usuario: () - {} | Contexto: lanzar_exception | Error: Error general | Tipo: Exception
+2025-11-18 01:07:34,696 - Errores - ERROR - Usuario: () | Contexto: lanzar_value_error | Error: Error de validación | Tipo: ValueError
+2025-11-18 01:07:34,827 - Operaciones - INFO - Usuario: Sistema | Operación: Backup de BD | Detalles: Backup creado: C:\Users\aleja\Desktop\Proyecto_Actualizacion\Proyecto\test\..\backups\taller_backup_20251118_010734.db
+2025-11-18 01:07:34,882 - Operaciones - INFO - Usuario: Sistema | Operación: Backup de BD | Detalles: Backup creado: C:\Users\aleja\Desktop\Proyecto_Actualizacion\Proyecto\test\..\backups\taller_backup_20251118_010734.db
+2025-11-18 01:07:34,931 - Errores - ERROR - Usuario: () | Contexto: funcion_con_error | Error: Error de prueba | Tipo: ValueError
+2025-11-18 01:07:34,979 - Accesos - INFO - Usuario: test_user | Resultado: EXITOSO | Detalles: Inicio de sesión
+2025-11-18 01:07:35,026 - Errores - ERROR - Usuario: Usuario de prueba | Contexto: Contexto de prueba | Error: Prueba de error | Tipo: ValueError
+2025-11-18 01:07:35,074 - Operaciones - INFO - Usuario: test_user | Operación: Agregar Cliente | Detalles: Cliente Juan Pérez
+2025-11-18 01:07:41,695 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_cliente aplicada exitosamente
+2025-11-18 01:07:41,697 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_fecha_registro_vehiculo aplicada exitosamente
+2025-11-18 01:07:41,697 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_empleado aplicada exitosamente
+2025-11-18 01:07:41,754 - Errores - ERROR - Usuario: Sistema | Contexto: Nueva Migración test_nueva_columna | Error: no such table: migraciones | Tipo: OperationalError
+2025-11-18 01:07:41,825 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_cliente aplicada exitosamente
+2025-11-18 01:07:41,827 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_fecha_registro_vehiculo aplicada exitosamente
+2025-11-18 01:07:41,828 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_empleado aplicada exitosamente
+2025-11-18 01:08:43,740 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_cliente aplicada exitosamente
+2025-11-18 01:08:43,741 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_fecha_registro_vehiculo aplicada exitosamente
+2025-11-18 01:08:43,742 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_empleado aplicada exitosamente
+2025-11-18 01:08:43,817 - Operaciones - INFO - Usuario: Sistema | Operación: Nueva Migración | Detalles: Migración test_nueva_columna creada y aplicada
+2025-11-18 01:08:43,879 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_cliente aplicada exitosamente
+2025-11-18 01:08:43,880 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_fecha_registro_vehiculo aplicada exitosamente
+2025-11-18 01:08:43,881 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_empleado aplicada exitosamente
+2025-11-18 01:10:15,116 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_cliente aplicada exitosamente
+2025-11-18 01:10:15,117 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_fecha_registro_vehiculo aplicada exitosamente
+2025-11-18 01:10:15,117 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_empleado aplicada exitosamente
+2025-11-18 01:10:15,195 - Operaciones - INFO - Usuario: Sistema | Operación: Nueva Migración | Detalles: Migración test_nueva_columna creada y aplicada
+2025-11-18 01:10:15,260 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_cliente aplicada exitosamente
+2025-11-18 01:10:15,261 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_fecha_registro_vehiculo aplicada exitosamente
+2025-11-18 01:10:15,262 - Operaciones - INFO - Usuario: Sistema | Operación: Migración de BD | Detalles: Migración add_estado_empleado aplicada exitosamente
+2025-11-18 01:10:17,473 - Errores - ERROR - Usuario: () - {} | Contexto: lanzar_exception | Error: Error general | Tipo: Exception
+2025-11-18 01:10:17,478 - Errores - ERROR - Usuario: () | Contexto: lanzar_value_error | Error: Error de validación | Tipo: ValueError
+2025-11-18 01:10:17,574 - Operaciones - INFO - Usuario: Sistema | Operación: Backup de BD | Detalles: Backup creado: C:\Users\aleja\Desktop\Proyecto_Actualizacion\Proyecto\test\..\backups\taller_backup_20251118_011017.db
+2025-11-18 01:10:17,620 - Operaciones - INFO - Usuario: Sistema | Operación: Backup de BD | Detalles: Backup creado: C:\Users\aleja\Desktop\Proyecto_Actualizacion\Proyecto\test\..\backups\taller_backup_20251118_011017.db
+2025-11-18 01:10:17,664 - Errores - ERROR - Usuario: () | Contexto: funcion_con_error | Error: Error de prueba | Tipo: ValueError
+2025-11-18 01:10:17,707 - Accesos - INFO - Usuario: test_user | Resultado: EXITOSO | Detalles: Inicio de sesión
+2025-11-18 01:10:17,750 - Errores - ERROR - Usuario: Usuario de prueba | Contexto: Contexto de prueba | Error: Prueba de error | Tipo: ValueError
+2025-11-18 01:10:17,789 - Operaciones - INFO - Usuario: test_user | Operación: Agregar Cliente | Detalles: Cliente Juan Pérez

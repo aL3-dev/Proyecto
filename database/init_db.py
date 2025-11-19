@@ -69,6 +69,19 @@ def init_db():
     )
     """)
 
+    # Tabla de usuarios para autenticación
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS usuarios (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        password_hash TEXT NOT NULL,
+        rol TEXT NOT NULL DEFAULT 'usuario',
+        nombre_completo TEXT,
+        fecha_creacion TEXT DEFAULT CURRENT_TIMESTAMP,
+        activo INTEGER DEFAULT 1
+    )
+    """)
+
     conn.commit()
     conn.close()
     print("Base de datos inicializada correctamente.")
