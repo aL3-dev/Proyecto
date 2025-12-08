@@ -1,0 +1,1 @@
+# Archivo __init__.py para hacer que 'validaciones' sea un paquete Python

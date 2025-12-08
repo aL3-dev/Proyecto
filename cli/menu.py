@@ -1,6 +1,7 @@
 # tui/menu.py
 
 from managers import clientes_manager
+
 def menu_clientes():
     while True:
         print("\n--- MENU CLIENTES ---")
@@ -13,11 +14,35 @@ def menu_clientes():
         opcion = input("Seleccione una opción: ")
 
         if opcion == "1":
-            nombre = input("Nombre: ")
-            direccion = input("Dirección: ")
-            telefono = input("Teléfono: ")
-            clientes_manager.agregar_cliente(nombre, direccion, telefono)
-            print("Cliente agregado exitosamente.")
+            try:
+                nombre = input("Nombre: ")
+                if validaciones_activadas:
+                    validador = ValidadorCliente()
+                    if not validador.validar_nombre_cliente(nombre):
+                        error_result = validador.validar_cliente({'nombre': nombre, 'direccion': ''})
+                        print(f"Error en nombre: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de clientes
+
+                direccion = input("Dirección: ")
+                if validaciones_activadas and direccion and direccion.strip():
+                    if not validador.validar_direccion_cliente(direccion):
+                        print("Error en dirección: Dirección inválida. Longitud debe estar entre 2 y 200 caracteres")
+                        continue  # Regresar al menú de clientes
+
+                telefono = input("Teléfono: ")
+                if validaciones_activadas and telefono and telefono.strip():
+                    if not validador.validar_telefono_cliente(telefono):
+                        print("Error en teléfono: Teléfono inválido. Debe tener formato de número de Bolivia (celular o fijo)")
+                        continue  # Regresar al menú de clientes
+
+                if validaciones_activadas:
+                    clientes_manager.agregar_cliente_validado_con_telefono(nombre, direccion, telefono)
+                    print("Cliente agregado exitosamente con validación.")
+                else:
+                    clientes_manager.agregar_cliente_con_telefono(nombre, direccion, telefono)
+                    print("Cliente agregado exitosamente.")
+            except ValueError as e:
+                print(f"Error al agregar cliente: {e}")
 
         elif opcion == "2":
             clientes = clientes_manager.listar_clientes()
@@ -27,11 +52,35 @@ def menu_clientes():
 
         elif opcion == "3":
             cliente_id = int(input("ID del cliente a actualizar: "))
-            nombre = input("Nuevo nombre: ")
-            direccion = input("Nueva dirección: ")
-            telefono = input("Nuevo teléfono: ")
-            clientes_manager.actualizar_cliente(cliente_id, nombre, direccion, telefono)
-            print("Cliente actualizado exitosamente.")
+            try:
+                nombre = input("Nuevo nombre: ")
+                if validaciones_activadas:
+                    validador = ValidadorCliente()
+                    if not validador.validar_nombre_cliente(nombre):
+                        error_result = validador.validar_cliente({'nombre': nombre, 'direccion': ''})
+                        print(f"Error en nombre: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de clientes
+
+                direccion = input("Nueva dirección: ")
+                if validaciones_activadas and direccion and direccion.strip():
+                    if not validador.validar_direccion_cliente(direccion):
+                        print("Error en dirección: Dirección inválida. Longitud debe estar entre 2 y 200 caracteres")
+                        continue  # Regresar al menú de clientes
+
+                telefono = input("Nuevo teléfono: ")
+                if validaciones_activadas and telefono and telefono.strip():
+                    if not validador.validar_telefono_cliente(telefono):
+                        print("Error en teléfono: Teléfono inválido. Debe tener formato de número de Bolivia (celular o fijo)")
+                        continue  # Regresar al menú de clientes
+
+                if validaciones_activadas:
+                    clientes_manager.actualizar_cliente_validado_con_telefono(cliente_id, nombre, direccion, telefono)
+                    print("Cliente actualizado exitosamente con validación.")
+                else:
+                    clientes_manager.actualizar_cliente_con_telefono(cliente_id, nombre, direccion, telefono)
+                    print("Cliente actualizado exitosamente.")
+            except ValueError as e:
+                print(f"Error al actualizar cliente: {e}")
 
         elif opcion == "4":
             cliente_id = int(input("ID del cliente a eliminar: "))
@@ -46,6 +95,7 @@ def menu_clientes():
             
 # Menú vehículos
 from managers import vehiculos_manager
+from validaciones.validador_vehiculo import ValidadorVehiculo
 def menu_vehiculos():
     while True:
         print("\n--- MENU VEHICULOS ---")
@@ -68,12 +118,45 @@ def menu_vehiculos():
                 print(f"ID: {c['id']}, Nombre: {c['nombre']}")
             cliente_id = int(input("Seleccione ID del cliente propietario: "))
 
-            placa = input("Placa: ")
-            marca = input("Marca: ")
-            modelo = input("Modelo: ")
-            anio = int(input("Año: "))
-            vehiculos_manager.agregar_vehiculo(placa, marca, modelo, anio, cliente_id)
-            print("Vehiculo agregado exitosamente.")
+            try:
+                placa = input("Placa: ")
+                if validaciones_activadas:
+                    validador = ValidadorVehiculo()
+                    if not validador.validar_placa_vehiculo(placa):
+                        error_result = validador.validar_vehiculo({'placa': placa, 'marca': '', 'modelo': '', 'anio': 0, 'cliente_id': cliente_id})
+                        print(f"Error en placa: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de vehículos
+
+                marca = input("Marca: ")
+                if validaciones_activadas and marca and marca.strip():
+                    if not validador.validar_marca_vehiculo(marca):
+                        error_result = validador.validar_vehiculo({'placa': placa, 'marca': marca, 'modelo': '', 'anio': 0, 'cliente_id': cliente_id})
+                        print(f"Error en marca: {error_result['errores'][1] if len(error_result['errores']) > 1 else error_result['errores'][0]}")
+                        continue  # Regresar al menú de vehículos
+
+                modelo = input("Modelo: ")
+                if validaciones_activadas and modelo and modelo.strip():
+                    if not validador.validar_modelo_vehiculo(modelo):
+                        error_result = validador.validar_vehiculo({'placa': placa, 'marca': marca, 'modelo': modelo, 'anio': 0, 'cliente_id': cliente_id})
+                        print(f"Error en modelo: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Modelo inválido'}")
+                        continue  # Regresar al menú de vehículos
+
+                anio = int(input("Año: "))
+                if validaciones_activadas:
+                    # Validar año inmediatamente
+                    if not validador.validar_anio_vehiculo(anio):
+                        error_result = validador.validar_vehiculo({'placa': placa, 'marca': marca, 'modelo': modelo, 'anio': anio, 'cliente_id': cliente_id})
+                        print(f"Error en año: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Año inválido'}")
+                        continue  # Regresar al menú de vehículos
+
+                if validaciones_activadas:
+                    vehiculos_manager.agregar_vehiculo_validado(placa, marca, modelo, anio, cliente_id)
+                    print("Vehiculo agregado exitosamente con validación.")
+                else:
+                    vehiculos_manager.agregar_vehiculo(placa, marca, modelo, anio, cliente_id)
+                    print("Vehiculo agregado exitosamente.")
+            except ValueError as e:
+                print(f"Error al agregar vehículo: {e}")
 
         elif opcion == "2":
             vehiculos = vehiculos_manager.listar_vehiculos()
@@ -82,22 +165,56 @@ def menu_vehiculos():
                 print(dict(v))
 
         elif opcion == "3":
-            vehiculo_id = int(input("ID del vehiculo a actualizar: "))
-            placa = input("Nueva placa: ")
-            marca = input("Nueva marca: ")
-            modelo = input("Nuevo modelo: ")
-            anio = int(input("Nuevo año: "))
-            # Reasignar cliente si se desea
-            clientes = clientes_manager.listar_clientes()
-            for c in clientes:
-                print(f"ID: {c['id']}, Nombre: {c['nombre']}")
-            cliente_id = int(input("Nuevo ID del cliente propietario: "))
-            vehiculos_manager.actualizar_vehiculo(vehiculo_id, placa, marca, modelo, anio, cliente_id)
-            print("Vehiculo actualizado exitosamente.")
+            placa_actual = input("Placa del vehículo a actualizar: ")
+            try:
+                placa = input("Nueva placa: ")
+                if validaciones_activadas:
+                    validador = ValidadorVehiculo()
+                    if not validador.validar_placa_vehiculo(placa):
+                        error_result = validador.validar_vehiculo({'placa': placa, 'marca': '', 'modelo': '', 'anio': 0, 'cliente_id': 1})
+                        print(f"Error en placa: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de vehículos
+
+                marca = input("Nueva marca: ")
+                if validaciones_activadas and marca and marca.strip():
+                    if not validador.validar_marca_vehiculo(marca):
+                        error_result = validador.validar_vehiculo({'placa': placa, 'marca': marca, 'modelo': '', 'anio': 0, 'cliente_id': 1})
+                        print(f"Error en marca: {error_result['errores'][1] if len(error_result['errores']) > 1 else error_result['errores'][0]}")
+                        continue  # Regresar al menú de vehículos
+
+                modelo = input("Nuevo modelo: ")
+                if validaciones_activadas and modelo and modelo.strip():
+                    if not validador.validar_modelo_vehiculo(modelo):
+                        error_result = validador.validar_vehiculo({'placa': placa, 'marca': marca, 'modelo': modelo, 'anio': 0, 'cliente_id': 1})
+                        print(f"Error en modelo: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Modelo inválido'}")
+                        continue  # Regresar al menú de vehículos
+
+                anio = int(input("Nuevo año: "))
+                if validaciones_activadas:
+                    # Validar año inmediatamente
+                    if not validador.validar_anio_vehiculo(anio):
+                        error_result = validador.validar_vehiculo({'placa': placa, 'marca': marca, 'modelo': modelo, 'anio': anio, 'cliente_id': 1})
+                        print(f"Error en año: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Año inválido'}")
+                        continue  # Regresar al menú de vehículos
+
+                # Reasignar cliente si se desea
+                clientes = clientes_manager.listar_clientes()
+                for c in clientes:
+                    print(f"ID: {c['id']}, Nombre: {c['nombre']}")
+                cliente_id = int(input("Nuevo ID del cliente propietario: "))
+
+                if validaciones_activadas:
+                    vehiculos_manager.actualizar_vehiculo_validado(placa_actual, placa, marca, modelo, anio, cliente_id)
+                    print("Vehiculo actualizado exitosamente con validación.")
+                else:
+                    vehiculos_manager.actualizar_vehiculo(placa_actual, placa, marca, modelo, anio, cliente_id)
+                    print("Vehiculo actualizado exitosamente.")
+            except ValueError as e:
+                print(f"Error al actualizar vehículo: {e}")
 
         elif opcion == "4":
-            vehiculo_id = int(input("ID del vehiculo a eliminar: "))
-            vehiculos_manager.eliminar_vehiculo(vehiculo_id)
+            placa = input("Placa del vehículo a eliminar: ")
+            vehiculos_manager.eliminar_vehiculo(placa)
             print("Vehiculo eliminado exitosamente.")
 
         elif opcion == "0":
@@ -108,6 +225,7 @@ def menu_vehiculos():
             
 # Menú empleados
 from managers import empleados_manager
+from validaciones.validador_empleado import ValidadorEmpleado
 def menu_empleados():
     while True:
         print("\n--- MENU EMPLEADOS ---")
@@ -120,11 +238,35 @@ def menu_empleados():
         opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
-            nombre = input("Nombre: ")
-            especialidad = input("Especialidad: ")
-            telefono = input("Telefono: ")
-            empleados_manager.agregar_empleado(nombre, especialidad, telefono)
-            print("Empleado agregado exitosamente.")
+            try:
+                nombre = input("Nombre: ")
+                if validaciones_activadas:
+                    validador = ValidadorEmpleado()
+                    if not validador.validar_nombre_empleado(nombre):
+                        error_result = validador.validar_empleado({'nombre': nombre, 'especialidad': ''})
+                        print(f"Error en nombre: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de empleados
+
+                especialidad = input("Especialidad: ")
+                if validaciones_activadas and especialidad and especialidad.strip():
+                    if not validador.validar_especialidad_empleado(especialidad):
+                        print("Error en especialidad: Especialidad inválida. Longitud mínima de 2 caracteres y máxima de 100 caracteres")
+                        continue  # Regresar al menú de empleados
+
+                telefono = input("Telefono: ")
+                if validaciones_activadas and telefono and telefono.strip():
+                    if not validador.validar_telefono_empleado(telefono):
+                        print("Error en teléfono: Teléfono inválido. Debe tener formato de número de Bolivia (celular o fijo)")
+                        continue  # Regresar al menú de empleados
+
+                if validaciones_activadas:
+                    empleados_manager.agregar_empleado_validado_con_telefono(nombre, especialidad, telefono)
+                    print("Empleado agregado exitosamente con validación.")
+                else:
+                    empleados_manager.agregar_empleado_con_telefono(nombre, especialidad, telefono)
+                    print("Empleado agregado exitosamente.")
+            except ValueError as e:
+                print(f"Error al agregar empleado: {e}")
 
         elif opcion == "2":
             empleados = empleados_manager.listar_empleados()
@@ -133,11 +275,35 @@ def menu_empleados():
 
         elif opcion == "3":
             empleado_id = int(input("ID del empleado a actualizar: "))
-            nombre = input("Nuevo nombre: ")
-            especialidad = input("Nueva especialidad: ")
-            telefono = input("Nuevo telefono: ")
-            empleados_manager.actualizar_empleado(empleado_id, nombre, especialidad, telefono)
-            print("Empleado actualizado exitosamente.")
+            try:
+                nombre = input("Nuevo nombre: ")
+                if validaciones_activadas:
+                    validador = ValidadorEmpleado()
+                    if not validador.validar_nombre_empleado(nombre):
+                        error_result = validador.validar_empleado({'nombre': nombre, 'especialidad': ''})
+                        print(f"Error en nombre: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de empleados
+
+                especialidad = input("Nueva especialidad: ")
+                if validaciones_activadas and especialidad and especialidad.strip():
+                    if not validador.validar_especialidad_empleado(especialidad):
+                        print("Error en especialidad: Especialidad inválida. Longitud mínima de 2 caracteres y máxima de 100 caracteres")
+                        continue  # Regresar al menú de empleados
+
+                telefono = input("Nuevo telefono: ")
+                if validaciones_activadas and telefono and telefono.strip():
+                    if not validador.validar_telefono_empleado(telefono):
+                        print("Error en teléfono: Teléfono inválido. Debe tener formato de número de Bolivia (celular o fijo)")
+                        continue  # Regresar al menú de empleados
+
+                if validaciones_activadas:
+                    empleados_manager.actualizar_empleado_validado_con_telefono(empleado_id, nombre, especialidad, telefono)
+                    print("Empleado actualizado exitosamente con validación.")
+                else:
+                    empleados_manager.actualizar_empleado_con_telefono(empleado_id, nombre, especialidad, telefono)
+                    print("Empleado actualizado exitosamente.")
+            except ValueError as e:
+                print(f"Error al actualizar empleado: {e}")
 
         elif opcion == "4":
             empleado_id = int(input("ID del empleado a eliminar: "))
@@ -149,6 +315,7 @@ def menu_empleados():
 
 # Menú servicios
 from managers import servicios_manager
+from validaciones.validador_servicio import ValidadorServicio
 def menu_servicios():
     while True:
         print("\n--- MENU SERVICIOS ---")
@@ -167,8 +334,8 @@ def menu_servicios():
                 continue
             print("Vehiculos disponibles:")
             for v in vehiculos:
-                print(f"ID: {v['id']}, Placa: {v['placa']}")
-            vehiculo_id = int(input("Seleccione ID del vehículo: "))
+                print(f"Placa: {v['placa']}, Marca: {v['marca']}, Modelo: {v['modelo']}")
+            vehiculo_placa = input("Seleccione placa del vehículo: ")
 
             empleados = empleados_manager.listar_empleados()
             if not empleados:
@@ -179,11 +346,37 @@ def menu_servicios():
                 print(f"ID: {e['id']}, Nombre: {e['nombre']}")
             empleado_id = int(input("Seleccione ID del empleado: "))
 
-            descripcion = input("Descripcion: ")
-            costo = float(input("Costo: "))
-            fecha = input("Fecha (YYYY-MM-DD): ")
-            servicios_manager.agregar_servicio(descripcion, costo, fecha, vehiculo_id, empleado_id)
-            print("Servicio agregado exitosamente.")
+            try:
+                descripcion = input("Descripcion: ")
+                if validaciones_activadas and descripcion and descripcion.strip():
+                    validador = ValidadorServicio()
+                    if not validador.validar_descripcion_servicio(descripcion):
+                        error_result = validador.validar_servicio({'descripcion': descripcion, 'costo': 0, 'fecha': '', 'vehiculo_placa': vehiculo_placa, 'empleado_id': empleado_id})
+                        print(f"Error en descripción: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de servicios
+
+                costo = float(input("Costo: "))
+                if validaciones_activadas:
+                    if not validador.validar_costo_servicio(costo):
+                        error_result = validador.validar_servicio({'descripcion': descripcion, 'costo': costo, 'fecha': '', 'vehiculo_placa': vehiculo_placa, 'empleado_id': empleado_id})
+                        print(f"Error en costo: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Costo inválido'}")
+                        continue  # Regresar al menú de servicios
+
+                fecha = input("Fecha (YYYY-MM-DD): ")
+                if validaciones_activadas and fecha and fecha.strip():
+                    if not validador.validar_fecha_servicio(fecha):
+                        error_result = validador.validar_servicio({'descripcion': descripcion, 'costo': costo, 'fecha': fecha, 'vehiculo_placa': vehiculo_placa, 'empleado_id': empleado_id})
+                        print(f"Error en fecha: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Fecha inválida'}")
+                        continue  # Regresar al menú de servicios
+
+                if validaciones_activadas:
+                    servicios_manager.agregar_servicio_validado(descripcion, costo, fecha, vehiculo_placa, empleado_id)
+                    print("Servicio agregado exitosamente con validación.")
+                else:
+                    servicios_manager.agregar_servicio(descripcion, costo, fecha, vehiculo_placa, empleado_id)
+                    print("Servicio agregado exitosamente.")
+            except ValueError as e:
+                print(f"Error al agregar servicio: {e}")
 
         elif opcion == "2":
             servicios = servicios_manager.listar_servicios()
@@ -192,14 +385,44 @@ def menu_servicios():
 
         elif opcion == "3":
             servicio_id = int(input("ID del servicio a actualizar: "))
-            descripcion = input("Nueva descripción: ")
-            costo = float(input("Nuevo costo: "))
-            fecha = input("Nueva fecha (YYYY-MM-DD): ")
-            # Seleccionar vehículo y empleado de nuevo
-            vehiculo_id = int(input("ID del vehiculo: "))
-            empleado_id = int(input("ID del empleado: "))
-            servicios_manager.actualizar_servicio(servicio_id, descripcion, costo, fecha, vehiculo_id, empleado_id)
-            print("Servicio actualizado exitosamente.")
+            try:
+                descripcion = input("Nueva descripción: ")
+                if validaciones_activadas and descripcion and descripcion.strip():
+                    validador = ValidadorServicio()
+                    if not validador.validar_descripcion_servicio(descripcion):
+                        error_result = validador.validar_servicio({'descripcion': descripcion, 'costo': 0, 'fecha': '', 'vehiculo_placa': '', 'empleado_id': 1})
+                        print(f"Error en descripción: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de servicios
+
+                costo = float(input("Nuevo costo: "))
+                if validaciones_activadas:
+                    if not validador.validar_costo_servicio(costo):
+                        error_result = validador.validar_servicio({'descripcion': descripcion, 'costo': costo, 'fecha': '', 'vehiculo_placa': '', 'empleado_id': 1})
+                        print(f"Error en costo: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Costo inválido'}")
+                        continue  # Regresar al menú de servicios
+
+                fecha = input("Nueva fecha (YYYY-MM-DD): ")
+                if validaciones_activadas and fecha and fecha.strip():
+                    if not validador.validar_fecha_servicio(fecha):
+                        error_result = validador.validar_servicio({'descripcion': descripcion, 'costo': costo, 'fecha': fecha, 'vehiculo_placa': '', 'empleado_id': 1})
+                        print(f"Error en fecha: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Fecha inválida'}")
+                        continue  # Regresar al menú de servicios
+
+                # Seleccionar vehículo y empleado de nuevo
+                vehiculos = vehiculos_manager.listar_vehiculos()
+                for v in vehiculos:
+                    print(f"Placa: {v['placa']}, Marca: {v['marca']}, Modelo: {v['modelo']}")
+                vehiculo_placa = input("Placa del vehículo: ")
+                empleado_id = int(input("ID del empleado: "))
+
+                if validaciones_activadas:
+                    servicios_manager.actualizar_servicio_validado(servicio_id, descripcion, costo, fecha, vehiculo_placa, empleado_id)
+                    print("Servicio actualizado exitosamente con validación.")
+                else:
+                    servicios_manager.actualizar_servicio(servicio_id, descripcion, costo, fecha, vehiculo_placa, empleado_id)
+                    print("Servicio actualizado exitosamente.")
+            except ValueError as e:
+                print(f"Error al actualizar servicio: {e}")
 
         elif opcion == "4":
             servicio_id = int(input("ID del servicio a eliminar: "))
@@ -211,6 +434,7 @@ def menu_servicios():
 
 # Menu repuestos
 from managers import repuestos_manager
+from validaciones.validador_repuesto import ValidadorRepuesto
 def menu_repuestos():
     while True:
         print("\n--- MENU REPUESTOS ---")
@@ -223,13 +447,51 @@ def menu_repuestos():
         opcion = input("Seleccione una opción: ")
 
         if opcion == "1":
-            codigo = input("Codigo: ")
-            nombre = input("Nombre: ")
-            precio = float(input("Precio: "))
-            cantidad = int(input("Cantidad: "))
-            proveedor = input("Proveedor: ")
-            repuestos_manager.agregar_repuesto(codigo, nombre, precio, cantidad, proveedor)
-            print("Repuesto agregado exitosamente.")
+            try:
+                codigo = input("Codigo: ")
+                if validaciones_activadas and codigo and codigo.strip():
+                    validador = ValidadorRepuesto()
+                    if not validador.validar_codigo_repuesto(codigo):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': '', 'precio': 0, 'cantidad': 0, 'proveedor': ''})
+                        print(f"Error en código: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de repuestos
+
+                nombre = input("Nombre: ")
+                if validaciones_activadas and nombre and nombre.strip():
+                    if not validador.validar_nombre_repuesto(nombre):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': nombre, 'precio': 0, 'cantidad': 0, 'proveedor': ''})
+                        print(f"Error en nombre: {error_result['errores'][1] if len(error_result['errores']) > 1 else error_result['errores'][0]}")
+                        continue  # Regresar al menú de repuestos
+
+                precio = float(input("Precio: "))
+                if validaciones_activadas:
+                    if not validador.validar_precio_repuesto(precio):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': nombre, 'precio': precio, 'cantidad': 0, 'proveedor': ''})
+                        print(f"Error en precio: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Precio inválido'}")
+                        continue  # Regresar al menú de repuestos
+
+                cantidad = int(input("Cantidad: "))
+                if validaciones_activadas:
+                    if not validador.validar_cantidad_repuesto(cantidad):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': nombre, 'precio': precio, 'cantidad': cantidad, 'proveedor': ''})
+                        print(f"Error en cantidad: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Cantidad inválida'}")
+                        continue  # Regresar al menú de repuestos
+
+                proveedor = input("Proveedor: ")
+                if validaciones_activadas and proveedor and proveedor.strip():
+                    if not validador.validar_proveedor_repuesto(proveedor):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': nombre, 'precio': precio, 'cantidad': cantidad, 'proveedor': proveedor})
+                        print(f"Error en proveedor: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Proveedor inválido'}")
+                        continue  # Regresar al menú de repuestos
+
+                if validaciones_activadas:
+                    repuestos_manager.agregar_repuesto_validado(codigo, nombre, precio, cantidad, proveedor)
+                    print("Repuesto agregado exitosamente con validación.")
+                else:
+                    repuestos_manager.agregar_repuesto(codigo, nombre, precio, cantidad, proveedor)
+                    print("Repuesto agregado exitosamente.")
+            except ValueError as e:
+                print(f"Error al agregar repuesto: {e}")
 
         elif opcion == "2":
             repuestos = repuestos_manager.listar_repuestos()
@@ -238,13 +500,51 @@ def menu_repuestos():
 
         elif opcion == "3":
             repuesto_id = int(input("ID del repuesto a actualizar: "))
-            codigo = input("Nuevo código: ")
-            nombre = input("Nuevo nombre: ")
-            precio = float(input("Nuevo precio: "))
-            cantidad = int(input("Nueva cantidad: "))
-            proveedor = input("Nuevo proveedor: ")
-            repuestos_manager.actualizar_repuesto(repuesto_id, codigo, nombre, precio, cantidad, proveedor)
-            print("Repuesto actualizado exitosamente.")
+            try:
+                codigo = input("Nuevo código: ")
+                if validaciones_activadas and codigo and codigo.strip():
+                    validador = ValidadorRepuesto()
+                    if not validador.validar_codigo_repuesto(codigo):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': '', 'precio': 0, 'cantidad': 0, 'proveedor': ''})
+                        print(f"Error en código: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de repuestos
+
+                nombre = input("Nuevo nombre: ")
+                if validaciones_activadas and nombre and nombre.strip():
+                    if not validador.validar_nombre_repuesto(nombre):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': nombre, 'precio': 0, 'cantidad': 0, 'proveedor': ''})
+                        print(f"Error en nombre: {error_result['errores'][1] if len(error_result['errores']) > 1 else error_result['errores'][0]}")
+                        continue  # Regresar al menú de repuestos
+
+                precio = float(input("Nuevo precio: "))
+                if validaciones_activadas:
+                    if not validador.validar_precio_repuesto(precio):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': nombre, 'precio': precio, 'cantidad': 0, 'proveedor': ''})
+                        print(f"Error en precio: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Precio inválido'}")
+                        continue  # Regresar al menú de repuestos
+
+                cantidad = int(input("Nueva cantidad: "))
+                if validaciones_activadas:
+                    if not validador.validar_cantidad_repuesto(cantidad):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': nombre, 'precio': precio, 'cantidad': cantidad, 'proveedor': ''})
+                        print(f"Error en cantidad: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Cantidad inválida'}")
+                        continue  # Regresar al menú de repuestos
+
+                proveedor = input("Nuevo proveedor: ")
+                if validaciones_activadas and proveedor and proveedor.strip():
+                    if not validador.validar_proveedor_repuesto(proveedor):
+                        error_result = validador.validar_repuesto({'codigo': codigo, 'nombre': nombre, 'precio': precio, 'cantidad': cantidad, 'proveedor': proveedor})
+                        print(f"Error en proveedor: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Proveedor inválido'}")
+                        continue  # Regresar al menú de repuestos
+
+                if validaciones_activadas:
+                    repuestos_manager.actualizar_repuesto_validado(repuesto_id, codigo, nombre, precio, cantidad, proveedor)
+                    print("Repuesto actualizado exitosamente con validación.")
+                else:
+                    repuestos_manager.actualizar_repuesto(repuesto_id, codigo, nombre, precio, cantidad, proveedor)
+                    print("Repuesto actualizado exitosamente.")
+            except ValueError as e:
+                print(f"Error al actualizar repuesto: {e}")
 
         elif opcion == "4":
             repuesto_id = int(input("ID del repuesto a eliminar: "))
@@ -256,6 +556,7 @@ def menu_repuestos():
 
 # Menú cotizaciones
 from managers import cotizaciones_manager
+from validaciones.validador_cotizacion import ValidadorCotizacion
 def menu_cotizaciones():
     while True:
         print("\n--- MENU COTIZACIONES ---")
@@ -276,10 +577,31 @@ def menu_cotizaciones():
             for c in clientes:
                 print(f"ID: {c['id']}, Nombre: {c['nombre']}")
             cliente_id = int(input("Seleccione ID del cliente: "))
-            fecha = input("Fecha (YYYY-MM-DD): ")
-            total = float(input("Total: "))
-            cotizaciones_manager.agregar_cotizacion(fecha, cliente_id, total)
-            print("Cotización agregada exitosamente.")
+
+            try:
+                fecha = input("Fecha (YYYY-MM-DD): ")
+                if validaciones_activadas and fecha and fecha.strip():
+                    validador = ValidadorCotizacion()
+                    if not validador.validar_fecha_cotizacion(fecha):
+                        error_result = validador.validar_cotizacion({'fecha': fecha, 'cliente_id': cliente_id, 'total': 0})
+                        print(f"Error en fecha: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de cotizaciones
+
+                total = float(input("Total: "))
+                if validaciones_activadas:
+                    if not validador.validar_total_cotizacion(total):
+                        error_result = validador.validar_cotizacion({'fecha': fecha, 'cliente_id': cliente_id, 'total': total})
+                        print(f"Error en total: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Total inválido'}")
+                        continue  # Regresar al menú de cotizaciones
+
+                if validaciones_activadas:
+                    cotizaciones_manager.agregar_cotizacion_validada(fecha, cliente_id, total)
+                    print("Cotización agregada exitosamente con validación.")
+                else:
+                    cotizaciones_manager.agregar_cotizacion(fecha, cliente_id, total)
+                    print("Cotización agregada exitosamente.")
+            except ValueError as e:
+                print(f"Error al agregar cotización: {e}")
 
         elif opcion == "2":
             cotizaciones = cotizaciones_manager.listar_cotizaciones()
@@ -289,10 +611,31 @@ def menu_cotizaciones():
         elif opcion == "3":
             cotizacion_id = int(input("ID de la cotizacion a actualizar: "))
             cliente_id = int(input("Nuevo ID del cliente: "))
-            fecha = input("Nueva fecha (YYYY-MM-DD): ")
-            total = float(input("Nuevo total: "))
-            cotizaciones_manager.actualizar_cotizacion(cotizacion_id, fecha, cliente_id, total)
-            print("Cotizacion actualizada exitosamente.")
+
+            try:
+                fecha = input("Nueva fecha (YYYY-MM-DD): ")
+                if validaciones_activadas and fecha and fecha.strip():
+                    validador = ValidadorCotizacion()
+                    if not validador.validar_fecha_cotizacion(fecha):
+                        error_result = validador.validar_cotizacion({'fecha': fecha, 'cliente_id': cliente_id, 'total': 0})
+                        print(f"Error en fecha: {error_result['errores'][0]}")
+                        continue  # Regresar al menú de cotizaciones
+
+                total = float(input("Nuevo total: "))
+                if validaciones_activadas:
+                    if not validador.validar_total_cotizacion(total):
+                        error_result = validador.validar_cotizacion({'fecha': fecha, 'cliente_id': cliente_id, 'total': total})
+                        print(f"Error en total: {error_result['errores'][-1] if len(error_result['errores']) > 0 else 'Total inválido'}")
+                        continue  # Regresar al menú de cotizaciones
+
+                if validaciones_activadas:
+                    cotizaciones_manager.actualizar_cotizacion_validada(cotizacion_id, fecha, cliente_id, total)
+                    print("Cotización actualizada exitosamente con validación.")
+                else:
+                    cotizaciones_manager.actualizar_cotizacion(cotizacion_id, fecha, cliente_id, total)
+                    print("Cotización actualizada exitosamente.")
+            except ValueError as e:
+                print(f"Error al actualizar cotización: {e}")
 
         elif opcion == "4":
             cotizacion_id = int(input("ID de la cotizacion a eliminar: "))
@@ -301,6 +644,32 @@ def menu_cotizaciones():
 
         elif opcion == "0":
             break
+
+# Variable global para controlar si las validaciones están activadas
+validaciones_activadas = False
+
+def menu_validaciones():
+    """Menú para activar/desactivar las validaciones"""
+    global validaciones_activadas
+    while True:
+        print("\n--- MENU VALIDACIONES ---")
+        print(f"Estado actual de validaciones: {'ACTIVADAS' if validaciones_activadas else 'DESACTIVADAS'}")
+        print("1. Activar validaciones")
+        print("2. Desactivar validaciones")
+        print("0. Volver al menú principal")
+
+        opcion = input("Seleccione una opción: ")
+
+        if opcion == "1":
+            validaciones_activadas = True
+            print("Validaciones activadas. Se verificarán los datos antes de insertarlos en la base de datos.")
+        elif opcion == "2":
+            validaciones_activadas = False
+            print("Validaciones desactivadas. Los datos se insertarán sin verificación.")
+        elif opcion == "0":
+            break
+        else:
+            print("Opción inválida. Intente de nuevo.")
 
 # Menú principal
 def menu_principal():
@@ -312,6 +681,7 @@ def menu_principal():
         print("4. Servicios")
         print("5. Repuestos")
         print("6. Cotizaciones")
+        print("7. Validaciones")
         print("0. Salir")
 
         opcion = input("Seleccione una opcion: ")
@@ -327,6 +697,8 @@ def menu_principal():
             menu_repuestos()
         elif opcion == "6":
             menu_cotizaciones()
+        elif opcion == "7":
+            menu_validaciones()
         elif opcion == "0":
             break
         else:
