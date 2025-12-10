@@ -266,6 +266,42 @@ def init_db():
     )
     """)
 
+    # Crear tabla de usuarios
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS usuarios (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nombre TEXT NOT NULL,
+        email TEXT UNIQUE NOT NULL,
+        rol TEXT NOT NULL,
+        password_hash TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+
+    # Crear tabla de auditoría
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS auditoria (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        tabla TEXT NOT NULL,
+        accion TEXT NOT NULL,  -- INSERT, UPDATE, DELETE
+        registro_id INTEGER,
+        fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        usuario TEXT
+    )
+    """)
+
+    # Crear tabla de registros (logs)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS registros (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        tipo TEXT NOT NULL,
+        descripcion TEXT,
+        usuario_id INTEGER,
+        fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY(usuario_id) REFERENCES usuarios(id)
+    )
+    """)
+
     conn.commit()
     conn.close()
 

@@ -17,7 +17,7 @@ Este runbook describe el procedimiento para restaurar la base de datos del siste
 - Administrador del sistema - Secundario
 
 ## Precauciones Importantes
-> ⚠️ ADVERTENCIA: La restauracion de una base de datos sobrescribe los datos actuales. 
+> ADVERTENCIA: La restauracion de una base de datos sobrescribe los datos actuales. 
 > Siempre hacer un backup antes de proceder con la restauracion.
 
 ## Procedimiento de Restauracion

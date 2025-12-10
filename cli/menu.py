@@ -14,6 +14,11 @@ def menu_clientes():
         opcion = input("Seleccione una opción: ")
 
         if opcion == "1":
+            # Verificar permiso para crear clientes
+            if not verificar_permiso('clientes', 'create'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para crear clientes")
+                continue  # Regresar al menú de clientes
+
             try:
                 nombre = input("Nombre: ")
                 if validaciones_activadas:
@@ -51,6 +56,11 @@ def menu_clientes():
                 print(dict(c))
 
         elif opcion == "3":
+            # Verificar permiso para actualizar clientes
+            if not verificar_permiso('clientes', 'update'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para actualizar clientes")
+                continue  # Regresar al menú de clientes
+
             cliente_id = int(input("ID del cliente a actualizar: "))
             try:
                 nombre = input("Nuevo nombre: ")
@@ -83,6 +93,11 @@ def menu_clientes():
                 print(f"Error al actualizar cliente: {e}")
 
         elif opcion == "4":
+            # Verificar permiso para eliminar clientes
+            if not verificar_permiso('clientes', 'delete'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para eliminar clientes")
+                continue  # Regresar al menú de clientes
+
             cliente_id = int(input("ID del cliente a eliminar: "))
             clientes_manager.eliminar_cliente(cliente_id)
             print("Cliente eliminado exitosamente.")
@@ -108,6 +123,11 @@ def menu_vehiculos():
         opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
+            # Verificar permiso para crear vehículos
+            if not verificar_permiso('vehiculos', 'create'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para crear vehículos")
+                continue  # Regresar al menú de vehículos
+
             # Mostrar clientes existentes
             clientes = clientes_manager.listar_clientes()
             if not clientes:
@@ -165,6 +185,11 @@ def menu_vehiculos():
                 print(dict(v))
 
         elif opcion == "3":
+            # Verificar permiso para actualizar vehículos
+            if not verificar_permiso('vehiculos', 'update'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para actualizar vehículos")
+                continue  # Regresar al menú de vehículos
+
             placa_actual = input("Placa del vehículo a actualizar: ")
             try:
                 placa = input("Nueva placa: ")
@@ -213,6 +238,11 @@ def menu_vehiculos():
                 print(f"Error al actualizar vehículo: {e}")
 
         elif opcion == "4":
+            # Verificar permiso para eliminar vehículos
+            if not verificar_permiso('vehiculos', 'delete'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para eliminar vehículos")
+                continue  # Regresar al menú de vehículos
+
             placa = input("Placa del vehículo a eliminar: ")
             vehiculos_manager.eliminar_vehiculo(placa)
             print("Vehiculo eliminado exitosamente.")
@@ -238,6 +268,11 @@ def menu_empleados():
         opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
+            # Verificar permiso para crear empleados
+            if not verificar_permiso('empleados', 'create'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para crear empleados")
+                continue  # Regresar al menú de empleados
+
             try:
                 nombre = input("Nombre: ")
                 if validaciones_activadas:
@@ -274,6 +309,11 @@ def menu_empleados():
                 print(dict(e))
 
         elif opcion == "3":
+            # Verificar permiso para actualizar empleados
+            if not verificar_permiso('empleados', 'update'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para actualizar empleados")
+                continue  # Regresar al menú de empleados
+
             empleado_id = int(input("ID del empleado a actualizar: "))
             try:
                 nombre = input("Nuevo nombre: ")
@@ -328,6 +368,11 @@ def menu_servicios():
         opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
+            # Verificar permiso para crear servicios
+            if not verificar_permiso('servicios', 'create'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para crear servicios")
+                continue  # Regresar al menú de servicios
+
             vehiculos = vehiculos_manager.listar_vehiculos()
             if not vehiculos:
                 print("No hay vehiculos. Primero agregue un vehiculo.")
@@ -384,6 +429,11 @@ def menu_servicios():
                 print(dict(s))
 
         elif opcion == "3":
+            # Verificar permiso para actualizar servicios
+            if not verificar_permiso('servicios', 'update'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para actualizar servicios")
+                continue  # Regresar al menú de servicios
+
             servicio_id = int(input("ID del servicio a actualizar: "))
             try:
                 descripcion = input("Nueva descripción: ")
@@ -425,6 +475,11 @@ def menu_servicios():
                 print(f"Error al actualizar servicio: {e}")
 
         elif opcion == "4":
+            # Verificar permiso para eliminar servicios
+            if not verificar_permiso('servicios', 'delete'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para eliminar servicios")
+                continue  # Regresar al menú de servicios
+
             servicio_id = int(input("ID del servicio a eliminar: "))
             servicios_manager.eliminar_servicio(servicio_id)
             print("Servicio eliminado exitosamente.")
@@ -447,6 +502,11 @@ def menu_repuestos():
         opcion = input("Seleccione una opción: ")
 
         if opcion == "1":
+            # Verificar permiso para crear repuestos
+            if not verificar_permiso('repuestos', 'create'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para crear repuestos")
+                continue  # Regresar al menú de repuestos
+
             try:
                 codigo = input("Codigo: ")
                 if validaciones_activadas and codigo and codigo.strip():
@@ -499,6 +559,11 @@ def menu_repuestos():
                 print(dict(r))
 
         elif opcion == "3":
+            # Verificar permiso para actualizar repuestos
+            if not verificar_permiso('repuestos', 'update'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para actualizar repuestos")
+                continue  # Regresar al menú de repuestos
+
             repuesto_id = int(input("ID del repuesto a actualizar: "))
             try:
                 codigo = input("Nuevo código: ")
@@ -547,12 +612,151 @@ def menu_repuestos():
                 print(f"Error al actualizar repuesto: {e}")
 
         elif opcion == "4":
+            # Verificar permiso para eliminar repuestos
+            if not verificar_permiso('repuestos', 'delete'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para eliminar repuestos")
+                continue  # Regresar al menú de repuestos
+
             repuesto_id = int(input("ID del repuesto a eliminar: "))
             repuestos_manager.eliminar_repuesto(repuesto_id)
             print("Repuesto eliminado exitosamente.")
 
         elif opcion == "0":
             break
+
+# Menú usuarios
+from managers import usuarios_manager
+from validaciones.validador_base import ValidadorBase
+def menu_usuarios():
+    while True:
+        print("\n--- MENU USUARIOS ---")
+        print("1. Agregar usuario")
+        print("2. Listar usuarios")
+        print("3. Actualizar usuario")
+        print("4. Eliminar usuario")
+        print("5. Buscar usuarios por rol")
+        print("0. Volver al menú principal")
+
+        opcion = input("Seleccione una opción: ")
+
+        if opcion == "1":
+            # Verificar permiso para crear usuarios
+            if not verificar_permiso('usuarios', 'create'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para crear usuarios")
+                continue  # Regresar al menú de usuarios
+
+            try:
+                nombre = input("Nombre: ")
+                if validaciones_activadas:
+                    validador = ValidadorBase()
+                    if not validador.validar_nombre_bolivia(nombre):
+                        print("Error en nombre: Nombre inválido. Debe contener solo caracteres alfabéticos, espacios, apóstrofes y puntos, sin números ni caracteres especiales")
+                        continue  # Regresar al menú de usuarios
+
+                email = input("Email: ")
+                if validaciones_activadas:
+                    if not validador.validar_formato_email(email):
+                        print("Error en email: Email inválido. Formato incorrecto")
+                        continue  # Regresar al menú de usuarios
+
+                print("Roles disponibles: ADMINISTRADOR, USUARIO, INVITADO")
+                rol = input("Rol: ").upper()
+                if validaciones_activadas:
+                    if rol not in ['ADMINISTRADOR', 'USUARIO', 'INVITADO']:
+                        print("Error en rol: Rol inválido. Debe ser uno de: ADMINISTRADOR, USUARIO, INVITADO")
+                        continue  # Regresar al menú de usuarios
+
+                password_hash = input("Password hash: ")
+                if validaciones_activadas:
+                    if not validador.validar_no_vacio(password_hash):
+                        print("Error en password hash: No puede estar vacío")
+                        continue  # Regresar al menú de usuarios
+
+                if validaciones_activadas:
+                    user_id = usuarios_manager.crear_usuario_validado(nombre, email, rol, password_hash)
+                    print(f"Usuario agregado exitosamente con ID: {user_id} con validación.")
+                else:
+                    user_id = usuarios_manager.crear_usuario(nombre, email, rol, password_hash)
+                    print(f"Usuario agregado exitosamente con ID: {user_id}.")
+            except ValueError as e:
+                print(f"Error al agregar usuario: {e}")
+
+        elif opcion == "2":
+            usuarios = usuarios_manager.listar_usuarios()
+            print("\nUsuarios registrados:")
+            for u in usuarios:
+                print(dict(u))
+
+        elif opcion == "3":
+            # Verificar permiso para actualizar usuarios
+            if not verificar_permiso('usuarios', 'update'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para actualizar usuarios")
+                continue  # Regresar al menú de usuarios
+
+            user_id = int(input("ID del usuario a actualizar: "))
+            try:
+                nombre = input("Nuevo nombre: ")
+                if validaciones_activadas:
+                    validador = ValidadorBase()
+                    if not validador.validar_nombre_bolivia(nombre):
+                        print("Error en nombre: Nombre inválido. Debe contener solo caracteres alfabéticos, espacios, apóstrofes y puntos, sin números ni caracteres especiales")
+                        continue  # Regresar al menú de usuarios
+
+                email = input("Nuevo email: ")
+                if validaciones_activadas:
+                    if not validador.validar_formato_email(email):
+                        print("Error en email: Email inválido. Formato incorrecto")
+                        continue  # Regresar al menú de usuarios
+
+                print("Roles disponibles: ADMINISTRADOR, USUARIO, INVITADO")
+                rol = input("Nuevo rol: ").upper()
+                if validaciones_activadas:
+                    if rol not in ['ADMINISTRADOR', 'USUARIO', 'INVITADO']:
+                        print("Error en rol: Rol inválido. Debe ser uno de: ADMINISTRADOR, USUARIO, INVITADO")
+                        continue  # Regresar al menú de usuarios
+
+                password_hash = input("Nuevo password hash: ")
+                if validaciones_activadas:
+                    if not validador.validar_no_vacio(password_hash):
+                        print("Error en password hash: No puede estar vacío")
+                        continue  # Regresar al menú de usuarios
+
+                if validaciones_activadas:
+                    # Usamos el método que no aplica validación adicional al actualizar
+                    affected_rows = usuarios_manager.actualizar_usuario(user_id, nombre, email, rol, password_hash)
+                    print(f"Usuario actualizado exitosamente. Filas afectadas: {affected_rows} con validación.")
+                else:
+                    affected_rows = usuarios_manager.actualizar_usuario(user_id, nombre, email, rol, password_hash)
+                    print(f"Usuario actualizado exitosamente. Filas afectadas: {affected_rows}.")
+            except ValueError as e:
+                print(f"Error al actualizar usuario: {e}")
+
+        elif opcion == "4":
+            # Verificar permiso para eliminar usuarios
+            if not verificar_permiso('usuarios', 'delete'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para eliminar usuarios")
+                continue  # Regresar al menú de usuarios
+
+            user_id = int(input("ID del usuario a eliminar: "))
+            usuarios_manager.eliminar_usuario(user_id)
+            print("Usuario eliminado exitosamente.")
+
+        elif opcion == "5":
+            print("Roles disponibles: ADMINISTRADOR, USUARIO, INVITADO")
+            rol = input("Introduzca el rol a buscar: ").upper()
+            if rol in ['ADMINISTRADOR', 'USUARIO', 'INVITADO']:
+                usuarios = usuarios_manager.obtener_usuarios_por_rol(rol)
+                print(f"\nUsuarios con rol {rol}:")
+                for u in usuarios:
+                    print(dict(u))
+            else:
+                print("Rol inválido. Debe ser uno de: ADMINISTRADOR, USUARIO, INVITADO")
+
+        elif opcion == "0":
+            break
+
+        else:
+            print("Opción inválida. Intente de nuevo.")
 
 # Menú cotizaciones
 from managers import cotizaciones_manager
@@ -569,6 +773,11 @@ def menu_cotizaciones():
         opcion = input("Seleccione una opcion: ")
 
         if opcion == "1":
+            # Verificar permiso para crear cotizaciones
+            if not verificar_permiso('cotizaciones', 'create'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para crear cotizaciones")
+                continue  # Regresar al menú de cotizaciones
+
             clientes = clientes_manager.listar_clientes()
             if not clientes:
                 print("No hay clientes. Primero agregue un cliente.")
@@ -609,6 +818,11 @@ def menu_cotizaciones():
                 print(dict(c))
 
         elif opcion == "3":
+            # Verificar permiso para actualizar cotizaciones
+            if not verificar_permiso('cotizaciones', 'update'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para actualizar cotizaciones")
+                continue  # Regresar al menú de cotizaciones
+
             cotizacion_id = int(input("ID de la cotizacion a actualizar: "))
             cliente_id = int(input("Nuevo ID del cliente: "))
 
@@ -638,6 +852,11 @@ def menu_cotizaciones():
                 print(f"Error al actualizar cotización: {e}")
 
         elif opcion == "4":
+            # Verificar permiso para eliminar cotizaciones
+            if not verificar_permiso('cotizaciones', 'delete'):
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para eliminar cotizaciones")
+                continue  # Regresar al menú de cotizaciones
+
             cotizacion_id = int(input("ID de la cotizacion a eliminar: "))
             cotizaciones_manager.eliminar_cotizacion(cotizacion_id)
             print("Cotizacion eliminada exitosamente.")
@@ -645,8 +864,33 @@ def menu_cotizaciones():
         elif opcion == "0":
             break
 
-# Variable global para controlar si las validaciones están activadas
+# Variable global para controlar el usuario actual y si las validaciones están activadas
+current_user_role = 'INVITADO'  # Rol por defecto
 validaciones_activadas = False
+
+def verificar_permiso(modulo, accion):
+    """Función auxiliar para verificar permisos de usuario"""
+    from utils.access_control import AccessControl
+    return AccessControl.verificar_acceso(current_user_role, modulo, accion)
+
+def set_user_role():
+    """Función para establecer el rol del usuario actual"""
+    global current_user_role
+    print(f"\nROL ACTUAL: {current_user_role}")
+    print("Para cambiar rol temporalmente (solo para pruebas):")
+    print("1. ADMINISTRADOR")
+    print("2. USUARIO")
+    print("3. INVITADO")
+    print("4. Mantener actual")
+
+    opcion = input("Seleccione el rol: ")
+    roles = {"1": "ADMINISTRADOR", "2": "USUARIO", "3": "INVITADO"}
+
+    if opcion in roles:
+        current_user_role = roles[opcion]
+        print(f"Rol cambiado a: {current_user_role}")
+    elif opcion != "4":
+        print("Opción inválida. Manteniendo rol actual.")
 
 def menu_validaciones():
     """Menú para activar/desactivar las validaciones"""
@@ -671,34 +915,113 @@ def menu_validaciones():
         else:
             print("Opción inválida. Intente de nuevo.")
 
+def menu_perfil():
+    """Menú para ver y cambiar el perfil de usuario"""
+    global current_user_role
+    while True:
+        print(f"\n--- PERFIL DE USUARIO ---")
+        print(f"Rol actual: {current_user_role}")
+        print("1. Cambiar rol (solo para pruebas)")
+        print("2. Ver permisos del rol")
+        print("0. Volver al menú principal")
+
+        opcion = input("Seleccione una opción: ")
+
+        if opcion == "1":
+            set_user_role()
+        elif opcion == "2":
+            from utils.access_control import AccessControl
+            permisos = AccessControl.get_permisos_usuario(current_user_role)
+            print(f"\nPermisos para el rol {current_user_role}:")
+            for modulo, acciones in permisos.items():
+                if acciones:  # Solo mostrar módulos con permisos
+                    print(f"  {modulo}: {', '.join(acciones)}")
+                else:
+                    print(f"  {modulo}: sin permisos")
+        elif opcion == "0":
+            break
+        else:
+            print("Opción inválida. Intente de nuevo.")
+
 # Menú principal
 def menu_principal():
+    global current_user_role
+
+    # Si no hay un rol ya establecido desde la autenticación, solicitar uno temporal
+    if current_user_role == 'INVITADO':
+        print("Sistema de Gestión de Taller Mecánico - Control de Acceso por Roles")
+        print("Para propósitos de prueba, puede cambiar el rol en el menú de Perfil")
+        set_user_role()  # Establecer rol inicial solo si es INVITADO
+
     while True:
-        print("\n=== MENU PRINCIPAL ===")
+        print(f"\n=== MENU PRINCIPAL === [ROL ACTUAL: {current_user_role}]")
         print("1. Clientes")
         print("2. Vehiculos")
         print("3. Empleados")
         print("4. Servicios")
         print("5. Repuestos")
         print("6. Cotizaciones")
-        print("7. Validaciones")
+        print("7. Usuarios")
+        print("8. Perfil")
+        print("9. Validaciones")
         print("0. Salir")
 
         opcion = input("Seleccione una opcion: ")
+
+        # Validar permisos para cada opción del menú
+        from utils.access_control import AccessControl
+
         if opcion == "1":
-            menu_clientes()
+            # Clientes
+            if AccessControl.verificar_acceso(current_user_role, 'clientes', 'read'):
+                menu_clientes()
+            else:
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para acceder a Clientes")
         elif opcion == "2":
-            menu_vehiculos()
+            # Vehiculos
+            if AccessControl.verificar_acceso(current_user_role, 'vehiculos', 'read'):
+                menu_vehiculos()
+            else:
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para acceder a Vehiculos")
         elif opcion == "3":
-            menu_empleados()
+            # Empleados
+            if AccessControl.verificar_acceso(current_user_role, 'empleados', 'read'):
+                menu_empleados()
+            else:
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para acceder a Empleados")
         elif opcion == "4":
-            menu_servicios()
+            # Servicios
+            if AccessControl.verificar_acceso(current_user_role, 'servicios', 'read'):
+                menu_servicios()
+            else:
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para acceder a Servicios")
         elif opcion == "5":
-            menu_repuestos()
+            # Repuestos
+            if AccessControl.verificar_acceso(current_user_role, 'repuestos', 'read'):
+                menu_repuestos()
+            else:
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para acceder a Repuestos")
         elif opcion == "6":
-            menu_cotizaciones()
+            # Cotizaciones
+            if AccessControl.verificar_acceso(current_user_role, 'cotizaciones', 'read'):
+                menu_cotizaciones()
+            else:
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para acceder a Cotizaciones")
         elif opcion == "7":
-            menu_validaciones()
+            # Usuarios (solo ADMINISTRADOR)
+            if AccessControl.verificar_acceso(current_user_role, 'usuarios', 'read'):
+                menu_usuarios()
+            else:
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para acceder a Usuarios")
+        elif opcion == "8":
+            # Perfil
+            menu_perfil()
+        elif opcion == "9":
+            # Validaciones
+            if AccessControl.verificar_acceso(current_user_role, 'administracion', 'access'):
+                menu_validaciones()
+            else:
+                print(f"Acceso denegado: El rol '{current_user_role}' no tiene permiso para acceder a Validaciones")
         elif opcion == "0":
             break
         else:
